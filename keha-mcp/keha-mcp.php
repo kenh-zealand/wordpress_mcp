@@ -2,7 +2,7 @@
 /**
  * Plugin Name: KEHA MCP
  * Description: Egen MCP-server til keha.dk med OAuth 2.1 og værktøjer til indhold, medier, temafiler og afgrænset filadgang til /ad/. Kræver pluginet "MCP Adapter".
- * Version:     0.3.0
+ * Version:     0.4.0
  * Requires at least: 6.9
  * Requires PHP: 7.4
  * Author:      Kenneth
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'KEHA_MCP_VERSION', '0.3.0' );
+define( 'KEHA_MCP_VERSION', '0.4.0' );
 define( 'KEHA_MCP_FILE', __FILE__ );
 define( 'KEHA_MCP_DIR', plugin_dir_path( __FILE__ ) );
 

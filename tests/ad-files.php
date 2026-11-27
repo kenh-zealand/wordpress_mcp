@@ -21,6 +21,7 @@ function is_multisite() { return $GLOBALS['multisite']; }
 function is_super_admin() { return $GLOBALS['super']; }
 function wp_cache_flush() { $GLOBALS['flushed']++; }
 function wp_register_ability( $name, $args ) { $GLOBALS['abilities'][ $name ] = $args; }
+function apply_filters( $hook, $value ) { return $value; }
 $admin = true; $multisite = false; $super = false; $flushed = 0; $abilities = array(); $checks = 0;
 require __DIR__ . '/../keha-mcp/includes/helpers.php';
 require __DIR__ . '/../keha-mcp/includes/abilities-theme.php';

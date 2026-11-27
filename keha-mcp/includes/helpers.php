@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
  * Alle værktøjer, MCP-serveren eksponerer. Rækkefølgen er den, klienten ser.
  */
 function keha_mcp_ability_names() {
-	return array(
+	$names = array(
 		// Overblik og indhold.
 		'keha/site-info',
 		'keha/list-content',
@@ -43,6 +43,22 @@ function keha_mcp_ability_names() {
 		'keha/list-ad-backups',
 		'keha/restore-ad-backup',
 	);
+
+	/**
+	 * Lader andre plugins (fx LinkedFetch) tilføje deres egne abilities til serveren.
+	 * Kun navne på abilities, der faktisk er registreret, kommer med.
+	 *
+	 * @param string[] $names Ability-navne.
+	 */
+	$extra = apply_filters( 'keha_mcp_ability_names', array() );
+	foreach ( (array) $extra as $name ) {
+		$name = (string) $name;
+		if ( '' !== $name && ! in_array( $name, $names, true )
+			&& ( ! function_exists( 'wp_get_ability' ) || null !== wp_get_ability( $name ) ) ) {
+			$names[] = $name;
+		}
+	}
+	return $names;
 }
 
 /**

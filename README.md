@@ -1,10 +1,10 @@
 # KEHA MCP
 
-WordPress-pluginet bag forbindelsen **keha wp mcp** til [keha.dk](https://keha.dk). Version 0.3.0 eksponerer 28 MCP-værktøjer til indhold, medier, temafiler og afgrænset filadgang til `/ad/` uden WPVibe.
+WordPress-pluginet bag forbindelsen **keha wp mcp** til [keha.dk](https://keha.dk). Version 0.4.0 eksponerer 28 MCP-værktøjer til indhold, medier, temafiler og afgrænset filadgang til `/ad/` uden WPVibe.
 
 ## Version og kilde
 
-Grundlaget er installationspakken `keha-mcp-0.2.1.zip`. Version 0.3.0 tilføjer filværktøjer til Aktivitetsdesigner. OAuth, forbindelser, endpoint og eksisterende værktøjer bevares.
+Grundlaget er installationspakken `keha-mcp-0.2.1.zip`. Version 0.3.0 tilføjede filværktøjer til Aktivitetsdesigner. Version 0.4.0 tilføjer filteret `keha_mcp_ability_names`, så andre plugins kan lægge egne værktøjer på serveren (bruges af LinkedFetch). OAuth, forbindelser, endpoint og eksisterende værktøjer bevares.
 
 ## Installation
 

@@ -6,7 +6,7 @@ import zipfile
 root = Path(__file__).resolve().parent
 out = root / 'dist'
 out.mkdir(exist_ok=True)
-archive = out / 'keha-mcp-0.3.0.zip'
+archive = out / 'keha-mcp-0.4.0.zip'
 files = sorted((root / 'keha-mcp').rglob('*'))
 with zipfile.ZipFile(archive, 'w', compression=zipfile.ZIP_DEFLATED) as z:
     for source in files:

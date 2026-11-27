@@ -1,5 +1,5 @@
 === KEHA MCP ===
-Version: 0.3.0
+Version: 0.4.0
 Kræver: WordPress 6.9+, PHP 7.4+, pluginet "MCP Adapter"
 
 Egen MCP-server til keha.dk med indbygget OAuth 2.1, så den kan bruges som
@@ -67,6 +67,8 @@ Bevidst udeladt: permanent sletning, plugins, brugere, indstillinger, SQL.
   ignorerer dets fejl på egne ruter, så de to kan køre side om side.
 
 == Ændringer ==
+0.4.0 – Filteret keha_mcp_ability_names, så andre plugins (fx LinkedFetch) kan
+        tilføje deres egne værktøjer til serveren. Ingen ændringer i de 28 værktøjer.
 0.3.0 – Seks filværktøjer afgrænset til /ad/, SHA-256-versionskontrol,
         privat backup, atomisk gem og gendannelse. Samme MCP-endpoint og OAuth.
 0.2.1 – chatgpt.com som tilladt redirect-vært; iss-parameter også ved fejl (ChatGPT).
