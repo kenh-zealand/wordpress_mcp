@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: KEHA MCP
- * Description: Egen MCP-server til keha.dk med OAuth 2.1 og værktøjer til indhold, medier, temafiler og afgrænset filadgang til /ad/. Kræver pluginet "MCP Adapter".
- * Version:     0.4.0
+ * Description: Egen MCP-server til keha.dk med OAuth 2.1 og værktøjer til indhold, medier, temafiler, afgrænset filadgang til /ad/ samt skrivebeskyttede databaseforespørgsler og læsning af plugin-filer. Kræver pluginet "MCP Adapter".
+ * Version:     0.5.0
  * Requires at least: 6.9
  * Requires PHP: 7.4
  * Author:      Kenneth
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'KEHA_MCP_VERSION', '0.4.0' );
+define( 'KEHA_MCP_VERSION', '0.5.0' );
 define( 'KEHA_MCP_FILE', __FILE__ );
 define( 'KEHA_MCP_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -24,6 +24,7 @@ require_once KEHA_MCP_DIR . 'includes/abilities-content.php';
 require_once KEHA_MCP_DIR . 'includes/abilities-media.php';
 require_once KEHA_MCP_DIR . 'includes/abilities-theme.php';
 require_once KEHA_MCP_DIR . 'includes/abilities-ad.php';
+require_once KEHA_MCP_DIR . 'includes/abilities-inspect.php';
 
 if ( is_admin() ) {
 	require_once KEHA_MCP_DIR . 'includes/admin.php';
@@ -42,7 +43,7 @@ register_deactivation_hook( __FILE__, array( 'Keha_MCP_OAuth', 'deactivate' ) );
 add_action( 'wp_abilities_api_categories_init', function () {
 	wp_register_ability_category( 'keha', array(
 		'label'       => 'keha.dk',
-		'description' => 'Indholds-, medie-, tema- og AD-filværktøjer til keha.dk.',
+		'description' => 'Indholds-, medie-, tema-, AD-fil- og indsigtsværktøjer til keha.dk.',
 	) );
 } );
 
@@ -51,6 +52,7 @@ add_action( 'wp_abilities_api_init', function () {
 	keha_mcp_register_media_abilities();
 	keha_mcp_register_theme_abilities();
 	keha_mcp_register_ad_abilities();
+	keha_mcp_register_inspect_abilities();
 } );
 
 /* -------------------------------------------------------------------------

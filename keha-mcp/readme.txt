@@ -1,5 +1,5 @@
 === KEHA MCP ===
-Version: 0.4.0
+Version: 0.5.0
 Kræver: WordPress 6.9+, PHP 7.4+, pluginet "MCP Adapter"
 
 Egen MCP-server til keha.dk med indbygget OAuth 2.1, så den kan bruges som
@@ -16,7 +16,7 @@ https://keha.dk/wp-json/keha-mcp/mcp
 
 Desktopappen med Application Password virker fortsat på samme endpoint.
 
-== Værktøjer (28) ==
+== Værktøjer (31) ==
 Indhold:   site-info, list-content, get-content, create-content, update-content,
            replace-in-content, set-status, trash-content, restore-content,
            list-terms, create-term
@@ -26,6 +26,26 @@ Temafiler: list-theme-files, read-theme-file, write-theme-file, edit-theme-file,
            list-theme-backups, restore-theme-backup
 AD-filer: list-ad-files, read-ad-file, write-ad-file, edit-ad-file,
           list-ad-backups, restore-ad-backup
+Indsigt:  db-query, list-plugin-files, read-plugin-file (kun læsning)
+
+Andre plugins kan lægge egne værktøjer på serveren med filteret
+keha_mcp_ability_names (fx LinkedFetch: +4 værktøjer).
+
+== Indsigt (kun læsning) ==
+db-query: Én SQL-sætning, der kun læser: SELECT, SHOW, DESCRIBE, EXPLAIN
+eller WITH … SELECT. Skriv {prefix} for tabelpræfikset. Uden LIMIT
+returneres højst 100 rækker (limit kan sættes op til 1000).
+Sikring i tre lag: (1) sætningen tjekkes for skrivende og farlige ord
+(INSERT, UPDATE, DELETE, DROP, INTO OUTFILE, SLEEP, LOAD_FILE m.fl.) og må kun
+være én sætning, (2) den køres i en READ ONLY-transaktion, så databasen selv
+afviser skrivning, og (3) tidsgrænse på 10 sekunder. Adgangskode-hashes,
+sessionsnøgler og indstillinger med navne som secret, token, password og
+api_key vises som [skjult].
+list-plugin-files / read-plugin-file: læser filer i wp-content/plugins og
+mu-plugins. Skjulte filer og mapper, node_modules, symbolske links og ".."
+er udelukket. Store filer læses i bidder (2000 linjer / ca. 200 KB).
+Nøgler og adgangskoder i define(), private nøgler og kendte nøgleformater
+maskeres som [skjult]. Der kan ikke skrives til plugin-filer.
 
 == Filer i /ad/ ==
 Kun den eksisterende ad-mappe direkte i WordPress-roden kan tilgås.
@@ -41,7 +61,8 @@ Kun administratorer (superadministratorer på multisite) har adgang.
 DISALLOW_FILE_EDIT og DISALLOW_FILE_MODS respekteres ved alle AD-skrivninger.
 Eksisterende login og .htaccess i /ad/ ændres ikke.
 
-Bevidst udeladt: permanent sletning, plugins, brugere, indstillinger, SQL.
+Bevidst udeladt: permanent sletning, ændring af plugins, brugere og indstillinger,
+skrivende SQL.
 
 == Sikkerhed ==
 - Kun administratorer kan godkende en forbindelse (samtykkeside på keha.dk).
@@ -67,6 +88,8 @@ Bevidst udeladt: permanent sletning, plugins, brugere, indstillinger, SQL.
   ignorerer dets fejl på egne ruter, så de to kan køre side om side.
 
 == Ændringer ==
+0.5.0 – Indsigt: db-query (kun læsning, READ ONLY-transaktion, skjulte
+        hemmeligheder), list-plugin-files og read-plugin-file. 31 værktøjer.
 0.4.0 – Filteret keha_mcp_ability_names, så andre plugins (fx LinkedFetch) kan
         tilføje deres egne værktøjer til serveren. Ingen ændringer i de 28 værktøjer.
 0.3.0 – Seks filværktøjer afgrænset til /ad/, SHA-256-versionskontrol,

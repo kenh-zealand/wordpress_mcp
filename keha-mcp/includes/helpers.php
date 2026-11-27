@@ -42,6 +42,10 @@ function keha_mcp_ability_names() {
 		'keha/edit-ad-file',
 		'keha/list-ad-backups',
 		'keha/restore-ad-backup',
+		// Indsigt (kun læsning).
+		'keha/db-query',
+		'keha/list-plugin-files',
+		'keha/read-plugin-file',
 	);
 
 	/**
